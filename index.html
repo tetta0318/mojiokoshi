@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>文字起こし</title>
+  <meta name="theme-color" content="#111418" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="文字起こし" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>文字起こし</h1>
+    <span id="status" class="status idle">待機中</span>
+    <button id="settingsBtn" class="icon-btn" aria-label="設定">⚙︎</button>
+  </header>
+
+  <main>
+    <section id="transcript" class="transcript" aria-live="polite">
+      <p class="placeholder">「録音開始」を押すとリアルタイムで文字起こしします。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="row tools">
+      <button id="copyBtn">コピー</button>
+      <button id="downloadBtn">保存(.txt)</button>
+      <label class="file-btn">ファイル<input id="fileInput" type="file" accept="audio/*,video/*" hidden /></label>
+      <button id="clearBtn" class="danger">クリア</button>
+    </div>
+    <button id="recBtn" class="rec-btn">● 録音開始</button>
+  </footer>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>設定</h2>
+      <label>Deepgram APIキー
+        <input id="apiKey" type="password" autocomplete="off" placeholder="APIキーを入力" />
+      </label>
+      <p class="hint">キーはこの端末のブラウザ内(localStorage)にのみ保存されます。</p>
+      <label>モデル
+        <select id="model">
+          <option value="nova-3">nova-3</option>
+          <option value="nova-2">nova-2</option>
+        </select>
+      </label>
+      <label>言語
+        <select id="language">
+          <option value="ja">日本語</option>
+          <option value="en">英語</option>
+          <option value="multi">多言語(nova-3のみ)</option>
+        </select>
+      </label>
+      <label class="check"><input id="diarize" type="checkbox" /> 話者分離</label>
+      <label class="check"><input id="timestamps" type="checkbox" checked /> タイムスタンプを表示</label>
+      <div class="row end">
+        <button value="close" class="primary">保存して閉じる</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
